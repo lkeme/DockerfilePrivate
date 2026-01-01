@@ -1,0 +1,22 @@
+# docker compose down && docker compose up -d --build
+services:
+  qsign:
+    image: xzhouqd/qsign:core-1.1.7
+    ports:
+      - "52081:8080"  # {external_port}:{internal_port}
+    environment:
+      - BASE_PATH=/srv/qsign/qsign/txlib/8.9.63  # 这是只改config的，改整个txlib的对应替换mount进容器的目录
+    volumes:
+      - ./8.9.63/config.json:/srv/qsign/qsign/txlib/8.9.63/config.json  # 这是只改config的，改整个txlib的对应替换mount内外的目录
+    # healthcheck:  # 此section可删除，可选的healthcheck而已
+    #   test: ["CMD-SHELL", "curl -sS 'http://localhost' || exit 1"]
+    #   interval: 30s
+    #   timeout: 20s
+    #   retries: 5
+    restart: always
+    container_name: qsign
+    logging:
+      driver: "json-file"   #默认的文件日志驱动
+      options:
+       max-size: "10m"
+       max-file: "3"
